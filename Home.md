@@ -2,7 +2,8 @@ Welcome to the ddal wiki!
 
 ## [Quick start](https://github.com/hellojavaer/ddal/wiki/quick-start)
 
-### the simplest configuration
+## Usage scenarios
+### The simplest configuration
 this configuration will not trigger any shard routing or datasource routing.
 
 ```
