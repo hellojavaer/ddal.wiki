@@ -82,7 +82,7 @@ List<RouteInfo> routeInfos = ShardRouteHelper.getConfiguredRouteInfos("schemaNam
 </logger>
 ```
 
-### 3.Dynamic adjust load balance of datasources
+### 3.Dynamic adjust load balance for datasources
 
 ```
 1. config 'DataSourceMonitorServer' for 'DefaultReadWriteDataSourceManager'
