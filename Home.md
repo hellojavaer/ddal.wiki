@@ -82,4 +82,20 @@ List<RouteInfo> routeInfos = ShardRouteHelper.getConfiguredRouteInfos("schemaNam
 </logger>
 ```
 
+### 3.Dynamic adjust load balance of datasources
+
+```
+1. config 'DataSourceMonitorServer' for 'DefaultReadWriteDataSourceManager'
+<bean id="dataSourceManager" class="org.hellojavaer.ddal.ddr.datasource.manager.rw.DefaultReadWriteDataSourceManager">
+    <property name="readOnlyDataSourceMonitorServer">
+        <bean class="org.hellojavaer.ddal.ddr.datasource.manager.rw.monitor.mbean.MBeanReadOnlyDataSourceMonitorServer"></bean>
+    </property>
+    .....
+</bean>
+
+2.launch jconsole to control 
+```
+
+
+
 
