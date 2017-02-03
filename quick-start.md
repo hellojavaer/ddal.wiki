@@ -16,7 +16,7 @@
 <!-- to use annotation to route in spring environment -->
 <dependency>
     <groupId>org.hellojavaer.ddal</groupId>
-    <artifactId>ddal-spring-context</artifactId>
+    <artifactId>ddal-spring</artifactId>
     <version>x.x.x</version>
 </dependency>
 <!-- to use sequence service -->
