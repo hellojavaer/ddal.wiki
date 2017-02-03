@@ -93,7 +93,7 @@ List<RouteInfo> routeInfos = ShardRouteHelper.getConfiguredRouteInfos("schemaNam
     .....
 </bean>
 
-2.launch jconsole to control 
+2.launch jconsole to control load balance
 ```
 
 
