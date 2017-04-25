@@ -1,6 +1,6 @@
 - This demo is based on spring bean. 
 
-##step0: add dependency
+## step0: add dependency
 ```
 <dependency>
     <groupId>org.hellojavaer.ddal</groupId>
@@ -75,7 +75,7 @@
     
 ```
 
-##step2: configure datasource manager 
+## step2: configure datasource manager 
 
 - single datasource
 
@@ -169,7 +169,7 @@
 ```
 
 
-##step3: build DDRDataSource for external reference
+## step3: build DDRDataSource for external reference
 
 ```
 <bean id="dataSource" class="org.hellojavaer.ddal.ddr.datasource.jdbc.DefaultDDRDataSource">
@@ -178,7 +178,7 @@
 </bean>
 ```
 
-##step4: use sequence service [optional]
+## step4: use sequence service [optional]
 ```
 <bean id="idGetter" class="org.hellojavaer.ddal.sequence.db.DatabaseIdGetter">
     <property name="dataSource" ref="wDs00"/>
