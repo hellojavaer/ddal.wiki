@@ -30,15 +30,12 @@
 ## step1: configure routing
 ```
 <!-- configuring route rule, which is optional-->
-<bean id="idRule" class="org.hellojavaer.ddal.ddr.shard.simple.SimpleShardRouteRule">
-    <property name="scRoute" value="{#sdValue % 4}"></property>
-    <property name="scFormat" value="{scName}_{scRoute:'%2s'}"></property>
-    <property name="tbRoute" value="{#sdValue % 8}"></property>
-    <property name="tbFormat" value="{tbName}_{tbRoute:'%4s'}"></property>
+<bean id="idRule" class="org.hellojavaer.ddal.ddr.shard.simple.SpelShardRouteRule">
+    <property name="scRouteRule" value="{#scName}_{#format('%02d', #sdValue % 4)}"></property>
+    <property name="tbRouteRule" value="{#tbName}_{#format('%04d', #sdValue % 8)}"></property>
 </bean>
-<bean id="nameRule" class="org.hellojavaer.ddal.ddr.shard.simple.SimpleShardRouteRule">
-    <property name="tbRoute" value="{#abs(#sdValue.hashCode()) % 4}"></property>
-    <property name="tbFormat" value="user_{tbRoute:'%4s'}"></property>
+<bean id="nameRule" class="org.hellojavaer.ddal.ddr.shard.simple.SpelShardRouteRule">
+    <property name="tbRouteRule" value="user_{#format('%04d', #abs(#sdValue.hashCode()) % 4)}"></property>
 </bean>
 
 <!-- binding route rule -->    
