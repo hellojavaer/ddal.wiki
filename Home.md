@@ -62,11 +62,12 @@ public InventoryDTO getById(Long sdValue, Long id) {
 ....
 
 2. iterator all route information
-List<RouteInfo> routeInfos = ShardRouteHelper.getConfiguredRouteInfos("schemaName", "tableName");
-    for (RouteInfo routeInfo : routeInfos) {
-    		ShardRouteContext.setRouteInfo("schemaName", "tableName", routeInfo);
-        	//Do your bussiness
-    }
+List<RouteInfo> routeInfos = shardRouter.getRouteInfos(scName, tbName);
+for (RouteInfo routeInfo : routeInfos) {
+    ShardRouteContext.setRouteInfo(scName, tbName, routeInfo);
+    // TODO: do your business here
+    // ...
+    ShardRouteContext.clearContext();
 }
 ```
 
@@ -95,7 +96,5 @@ List<RouteInfo> routeInfos = ShardRouteHelper.getConfiguredRouteInfos("schemaNam
 
 2.launch jconsole to control load balance
 ```
-
-
 
 
