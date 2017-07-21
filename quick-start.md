@@ -180,7 +180,7 @@
 
 ## step4: use sequence service [optional]
 ```
-<bean id="idGetter" class="org.hellojavaer.ddal.sequence.db.DatabaseIdGetter">
+<bean id="idGetter" class="org.hellojavaer.ddal.sequence.DatabaseIdRangeGetter">
     <property name="dataSource" ref="wDs00"/>
     <property name="scName" value="member_00"/>
 </bean>
