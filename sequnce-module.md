@@ -4,6 +4,33 @@
 
 - ddal-sequence privid a default id rangeg getting strategy: DatabaseIdRangeGetter. you can use it to quickly  implement a distributed primary key function.
 
+```
+ from: org.hellojavaer.ddal.sequence.DatabaseIdRangeGetter
+ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ *
+ *  |                     --------------
+ *                        | 700 ~ NULL |
+ * Master                 |            |
+ *                        |            |
+ *  |                     --------------
+ * _ _ _ _ _ _ _ _ _ _ _ _ _/ _ _ _  _\ _ _ _ _ _ _ _ _ _ _ _ _
+ *                         /           \
+ *  |            -------------        -------------
+ *               | 120 ~ 200 |        | 201 ~ 300 |
+ * Follower      | 301 ~ 400 |        | 501 ~ 600 |
+ *               | 401 ~ 500 |        | 601 ~ 700 |
+ *  |            -------------        -------------
+ * _ _ _ _ _ _ _ _/_ _ _ _ _ \_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ *               /            \
+ *  |      ------------      -------------
+ *         |  1  ~ 20 |      | 21  ~ 40  |
+ *         |  41 ~ 60 |      | 81  ~ 100 |
+ * Client  |  61 ~ 80 |      | 101 ~ 120 |
+ *         ------------      -------------
+ *           /    |   \        /    |   \
+ *  |      [id] [id]  [id]   [id]  [id] [id]
+ * _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+```
 
 #### Useage
 
